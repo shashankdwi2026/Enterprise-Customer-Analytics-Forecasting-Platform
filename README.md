@@ -1,5 +1,8 @@
 # Enterprise Customer Analytics & Forecasting Platform
 
+<img width="553" height="215" alt="image" src="https://github.com/user-attachments/assets/003a0d50-1f31-4851-9ecd-b7f45a5d7b10" />
+
+
 An end-to-end e-commerce analytics portfolio project covering synthetic enterprise data generation, dataset audit, PySpark ETL, gold-layer feature engineering, churn prediction, sales forecasting, inventory recommendations, and an interactive Streamlit dashboard.
 
 ## Business Objective
