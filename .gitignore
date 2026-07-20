@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.venv/
+.env
+.streamlit/secrets.toml
+outputs/*.log
+docs/qa_render/
+data/raw/*.csv
+data/silver/
+data/rejected/
+outputs/models/*.pkl

@@ -1,0 +1,15 @@
+table_name,column_name,description
+dim_customers,customer_id,Primary customer key
+dim_customers,loyalty_tier,"Bronze, Silver, Gold, or Platinum customer tier"
+dim_products,product_id,Primary product key
+dim_products,cost_price,Supplier cost before discounts and taxes
+dim_products,selling_price,Listed sales price
+fact_orders,order_id,Primary order key
+fact_orders,campaign_id,Nullable marketing campaign key
+fact_order_items,line_total,Quantity times unit price after item discount
+fact_payments,payment_status,"Paid, Failed, Refunded, or Pending"
+fact_shipping,actual_delivery_date,Actual delivery date; some intentional invalid values exist
+fact_returns,refund_amount,Returned item refund amount
+fact_inventory,stock_on_hand,Inventory available on a snapshot date
+fact_website_clicks,event_type,Customer or anonymous website event
+fact_product_reviews,rating,Customer rating; some invalid ratings are injected

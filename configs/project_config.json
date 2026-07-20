@@ -1,0 +1,11 @@
+{
+  "project_name": "Enterprise Customer Analytics & Forecasting Platform",
+  "raw_data_dir": "data/raw",
+  "silver_data_dir": "data/silver",
+  "gold_data_dir": "data/gold",
+  "rejected_data_dir": "data/rejected",
+  "outputs_dir": "outputs",
+  "analysis_end_date": "2026-06-30",
+  "churn_inactivity_days": 120
+}
+

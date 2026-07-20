@@ -1,0 +1,15 @@
+{
+  "gold_build_completed": "2026-07-20T06:33:44.909867",
+  "gold_tables": [
+    "campaign_performance.csv",
+    "category_sales.csv",
+    "customer_360.csv",
+    "customer_segments.csv",
+    "executive_kpis.csv",
+    "inventory_recommendations.csv",
+    "monthly_sales.csv",
+    "product_performance.csv",
+    "product_quality.csv",
+    "region_sales.csv"
+  ]
+}

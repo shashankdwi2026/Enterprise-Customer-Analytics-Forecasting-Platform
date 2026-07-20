@@ -1,0 +1,39 @@
+{
+  "project": "Enterprise Customer Analytics & Forecasting Platform",
+  "generated_at": "2026-07-20T01:06:30",
+  "profile": "portfolio",
+  "date_range": {
+    "start": "2023-01-01",
+    "end": "2026-06-30"
+  },
+  "configured_profile": {
+    "customers": 60000,
+    "products": 4000,
+    "orders": 200000,
+    "clicks": 500000,
+    "inventory_days": 30,
+    "review_rate": 0.22,
+    "return_rate": 0.12
+  },
+  "row_counts": {
+    "dim_categories.csv": 11,
+    "dim_customers.csv": 60136,
+    "dim_date.csv": 1277,
+    "dim_devices.csv": 4,
+    "dim_locations.csv": 20,
+    "dim_marketing_campaigns.csv": 120,
+    "dim_payment_methods.csv": 6,
+    "dim_products.csv": 4000,
+    "dim_shipping_methods.csv": 5,
+    "dim_suppliers.csv": 150,
+    "fact_inventory.csv": 120000,
+    "fact_order_items.csv": 353499,
+    "fact_orders.csv": 200312,
+    "fact_payments.csv": 200000,
+    "fact_product_reviews.csv": 77363,
+    "fact_returns.csv": 8922,
+    "fact_shipping.csv": 200000,
+    "fact_website_clicks.csv": 500000
+  },
+  "total_rows": 1725825
+}

@@ -1,0 +1,13 @@
+table_name,issue_type,notes
+dim_customers,duplicate customer rows,About 0.2% duplicated rows
+dim_customers,invalid emails and phone numbers,About 1% dirty contact fields
+dim_customers,age and income outliers,A small number of impossible values
+dim_products,negative margin products,Some selling prices are below cost
+fact_orders,future dates,Some orders occur after the configured max date
+fact_orders,duplicate order rows,About 0.15% duplicated rows
+fact_order_items,negative quantities,Small number of invalid order-item quantities
+fact_payments,payment amount mismatch,Some payment amounts differ from order totals
+fact_payments,currency inconsistency,"USD, EUR, and text variants are mixed"
+fact_shipping,delivery before order,Some actual delivery dates precede order dates
+fact_inventory,negative stock,Some stock counts are intentionally invalid
+fact_product_reviews,invalid ratings,"Ratings of 0, 6, and blanks are injected"

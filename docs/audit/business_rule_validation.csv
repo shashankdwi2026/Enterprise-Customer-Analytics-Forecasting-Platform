@@ -1,0 +1,40 @@
+rule,table_name,failures,records_checked,failure_rate_pct,severity,status,notes
+location_id must exist in dim_locations.csv.location_id,dim_customers.csv,0,60136,0.0,Critical,PASS,Foreign-key coverage check.
+category_id must exist in dim_categories.csv.category_id,dim_products.csv,0,4000,0.0,Critical,PASS,Foreign-key coverage check.
+supplier_id must exist in dim_suppliers.csv.supplier_id,dim_products.csv,0,4000,0.0,Critical,PASS,Foreign-key coverage check.
+customer_id must exist in dim_customers.csv.customer_id,fact_orders.csv,0,200312,0.0,Critical,PASS,Foreign-key coverage check.
+campaign_id must exist in dim_marketing_campaigns.csv.campaign_id,fact_orders.csv,0,64250,0.0,Critical,PASS,Foreign-key coverage check.
+device_id must exist in dim_devices.csv.device_id,fact_orders.csv,0,200312,0.0,Critical,PASS,Foreign-key coverage check.
+location_id must exist in dim_locations.csv.location_id,fact_orders.csv,0,200312,0.0,Critical,PASS,Foreign-key coverage check.
+order_id must exist in fact_orders.csv.order_id,fact_order_items.csv,0,353499,0.0,Critical,PASS,Foreign-key coverage check.
+product_id must exist in dim_products.csv.product_id,fact_order_items.csv,0,353499,0.0,Critical,PASS,Foreign-key coverage check.
+category_id must exist in dim_categories.csv.category_id,fact_order_items.csv,0,353499,0.0,Critical,PASS,Foreign-key coverage check.
+order_id must exist in fact_orders.csv.order_id,fact_payments.csv,0,200000,0.0,Critical,PASS,Foreign-key coverage check.
+payment_method_id must exist in dim_payment_methods.csv.payment_method_id,fact_payments.csv,0,200000,0.0,Critical,PASS,Foreign-key coverage check.
+order_id must exist in fact_orders.csv.order_id,fact_shipping.csv,0,200000,0.0,Critical,PASS,Foreign-key coverage check.
+shipping_method_id must exist in dim_shipping_methods.csv.shipping_method_id,fact_shipping.csv,0,200000,0.0,Critical,PASS,Foreign-key coverage check.
+order_item_id must exist in fact_order_items.csv.order_item_id,fact_returns.csv,0,8922,0.0,Critical,PASS,Foreign-key coverage check.
+order_id must exist in fact_orders.csv.order_id,fact_returns.csv,0,8922,0.0,Critical,PASS,Foreign-key coverage check.
+customer_id must exist in dim_customers.csv.customer_id,fact_returns.csv,0,8922,0.0,Critical,PASS,Foreign-key coverage check.
+product_id must exist in dim_products.csv.product_id,fact_returns.csv,0,8922,0.0,Critical,PASS,Foreign-key coverage check.
+product_id must exist in dim_products.csv.product_id,fact_inventory.csv,0,120000,0.0,Critical,PASS,Foreign-key coverage check.
+warehouse_location_id must exist in dim_locations.csv.location_id,fact_inventory.csv,0,120000,0.0,Critical,PASS,Foreign-key coverage check.
+customer_id must exist in dim_customers.csv.customer_id,fact_website_clicks.csv,0,360130,0.0,Critical,PASS,Foreign-key coverage check.
+product_id must exist in dim_products.csv.product_id,fact_website_clicks.csv,0,200538,0.0,Critical,PASS,Foreign-key coverage check.
+device_id must exist in dim_devices.csv.device_id,fact_website_clicks.csv,0,500000,0.0,Critical,PASS,Foreign-key coverage check.
+campaign_id must exist in dim_marketing_campaigns.csv.campaign_id,fact_website_clicks.csv,0,90043,0.0,Critical,PASS,Foreign-key coverage check.
+order_item_id must exist in fact_order_items.csv.order_item_id,fact_product_reviews.csv,0,77363,0.0,Critical,PASS,Foreign-key coverage check.
+customer_id must exist in dim_customers.csv.customer_id,fact_product_reviews.csv,0,77363,0.0,Critical,PASS,Foreign-key coverage check.
+product_id must exist in dim_products.csv.product_id,fact_product_reviews.csv,0,77363,0.0,Critical,PASS,Foreign-key coverage check.
+Selling_Price must be greater than zero,dim_products.csv,0,4000,0.0,High,PASS,Product price validity.
+Quantity must be greater than zero,fact_order_items.csv,3438,353499,0.9726,High,FAIL,Invalid quantities were intentionally injected.
+Discount_Percentage must be between 0 and 100,fact_order_items.csv,0,353499,0.0,High,PASS,Discount range validity.
+Payment_Amount must not be negative,fact_payments.csv,0,200000,0.0,High,PASS,Payment amount sign check.
+Payment_Amount should equal Order total,fact_payments.csv,1172,200000,0.586,Medium,FAIL,Mismatches are expected dirty-data records for cleaning practice.
+Shipping_Date must be on or after Order_Date,fact_shipping.csv,0,200000,0.0,High,PASS,Cross-table date consistency.
+Delivery_Date must be on or after Shipping_Date,fact_shipping.csv,1437,200000,0.7185,High,FAIL,Intentional invalid delivery dates exist.
+Return_Date must be on or after Delivery_Date,fact_returns.csv,767,8922,8.5967,High,FAIL,Returns should occur after delivered orders.
+Return_Quantity must not exceed purchased quantity,fact_returns.csv,0,8922,0.0,Low,PASS,No return quantity column exists; each return is generated at order-item grain.
+Inventory_Quantity must not be negative,fact_inventory.csv,1860,120000,1.55,High,FAIL,Negative stock was intentionally injected.
+Review_Rating must be between 1 and 5,fact_product_reviews.csv,368,77363,0.4757,High,FAIL,Invalid ratings were intentionally injected.
+Campaign_Start_Date must be before Campaign_End_Date,dim_marketing_campaigns.csv,0,120,0.0,High,PASS,Campaign period validity.

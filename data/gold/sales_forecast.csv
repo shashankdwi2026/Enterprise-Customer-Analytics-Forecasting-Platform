@@ -1,0 +1,7 @@
+month,forecast_revenue,model
+2026-07,5461370.0204518,Linear Regression + seasonality
+2026-08,5151700.442471166,Linear Regression + seasonality
+2026-09,5151165.016591578,Linear Regression + seasonality
+2026-10,5150629.590711989,Linear Regression + seasonality
+2026-11,6077111.1145022325,Linear Regression + seasonality
+2026-12,6076479.311964319,Linear Regression + seasonality
